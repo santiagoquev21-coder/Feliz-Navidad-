@@ -1,429 +1,317 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para Geral ❤️</title>
+<title>Una Navidad para Geral ❤️</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --wine:#682d35;
-  --dark:#421b25;
-  --wine-light:#9b6268;
-  --cream:#fff8ef;
-  --pink:#ead1d0;
-  --gold:#c6a477;
-  --text:#63494a;
+:root {
+  --wine: #651d32;
+  --wine-dark: #421321;
+  --rose: #d9a6ad;
+  --cream: #fff8f1;
+  --gold: #d9bd83;
+  --text: #542b37;
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-
-body{
-  background:var(--cream);
-  color:var(--text);
-  font-family:'Montserrat',sans-serif;
-  overflow-x:hidden;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-button{font-family:inherit;cursor:pointer}
-
-.hero{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:30px 22px;
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(145deg,#f8e8dc,#ead1d0,#f9eee3);
+html {
+  scroll-behavior: smooth;
 }
 
-.hero:before{
-  content:"✦ ❄ ✧ 🎀 ✧ ❄ ✦";
-  position:absolute;
-  top:35px;
-  color:var(--gold);
-  letter-spacing:8px;
-  font-size:17px;
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
 }
 
-.hero:after{
-  content:"🌷 ✧ 🎄 ✧ 🌷";
-  position:absolute;
-  bottom:25px;
-  color:var(--wine-light);
-  letter-spacing:7px;
+button {
+  font-family: inherit;
+  cursor: pointer;
 }
 
-.intro{
-  text-align:center;
-  width:100%;
-  max-width:450px;
-  position:relative;
-  z-index:1;
+.cover {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, #9b5264 0, transparent 30%),
+    linear-gradient(145deg, var(--wine-dark), var(--wine), #7e354a);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  position: relative;
 }
 
-.eyebrow{
-  color:var(--wine-light);
-  letter-spacing:4px;
-  font-size:10px;
-  margin-bottom:20px;
+.cover-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
 }
 
-.intro h1{
-  font-family:'Playfair Display',serif;
-  color:var(--wine);
-  font-size:clamp(38px,10vw,55px);
-  font-weight:500;
-  margin-bottom:15px;
+.small-title {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 25px;
 }
 
-.intro p{font-size:12px;line-height:2}
-
-.envelope-area{
-  margin:40px auto 30px;
-  width:min(100%,350px);
+.cover h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 8vw, 75px);
+  line-height: 1.15;
+  margin-bottom: 20px;
 }
 
-.envelope{
-  height:190px;
-  background:#722f38;
-  border-radius:13px;
-  box-shadow:0 20px 40px #592c303b;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  overflow:hidden;
+.cover p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #f4dfe2;
+  margin-bottom: 35px;
 }
 
-.envelope:before{
-  content:"";
-  position:absolute;
-  top:0;
-  width:0;
-  height:0;
-  border-left:175px solid transparent;
-  border-right:175px solid transparent;
-  border-top:115px solid #91434d;
-  z-index:2;
+.open-button {
+  border: 1px solid var(--gold);
+  background: var(--cream);
+  color: var(--wine);
+  border-radius: 40px;
+  padding: 16px 35px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: .3s;
 }
 
-.bow{
-  z-index:3;
-  font-size:70px;
+.open-button:hover {
+  transform: translateY(-3px);
+  background: #f4e4d8;
 }
 
-.open-btn,.main-btn{
-  border:0;
-  border-radius:30px;
-  padding:15px 27px;
-  background:var(--wine);
-  color:white;
-  font-size:11px;
-  font-weight:600;
-  letter-spacing:1px;
-  transition:.3s;
+.decor {
+  color: var(--gold);
+  font-size: 22px;
+  margin-top: 35px;
+  letter-spacing: 8px;
 }
 
-.open-btn:hover,.main-btn:hover{
-  background:var(--dark);
-  transform:translateY(-2px);
+main {
+  display: none;
 }
 
-#giftContent{display:none}
-
-section{
-  padding:75px 22px;
-  position:relative;
-  overflow:hidden;
+section {
+  padding: 75px 20px;
+  text-align: center;
 }
 
-.inner{
-  max-width:760px;
-  margin:auto;
-  position:relative;
-  z-index:1;
+.section-label {
+  color: #a36a79;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
 }
 
-.section-title{
-  font-family:'Playfair Display',serif;
-  text-align:center;
-  font-size:35px;
-  color:var(--wine);
-  font-weight:500;
-  margin-bottom:12px;
+h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--wine);
+  font-size: clamp(30px, 5vw, 43px);
+  margin-bottom: 25px;
 }
 
-.subtitle{
-  text-align:center;
-  font-size:12px;
-  line-height:1.9;
-  margin-bottom:35px;
+.intro {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.9;
+  font-size: 14px;
 }
 
-.decor-line{
-  text-align:center;
-  color:var(--gold);
-  letter-spacing:9px;
-  margin-bottom:25px;
+.letter-section {
+  background: #f4e7e4;
 }
 
-.letter-section{
-  background:linear-gradient(145deg,#f2e2d9,#f8eee5);
+.letter {
+  max-width: 760px;
+  margin: 35px auto 0;
+  padding: clamp(25px, 5vw, 55px);
+  background: #fffaf5;
+  border: 1px solid #e7c9c8;
+  border-radius: 5px;
+  box-shadow: 0 12px 35px #6a293015;
+  text-align: left;
+  line-height: 2;
+  font-size: 14px;
 }
 
-.letter{
-  background:#fffaf2;
-  padding:35px 27px;
-  border:1px solid #e9d8c7;
-  box-shadow:0 10px 30px #70413b16;
-  position:relative;
+.letter p {
+  margin-bottom: 18px;
 }
 
-.letter:before{
-  content:"❧";
-  position:absolute;
-  right:15px;
-  top:8px;
-  color:var(--gold);
-  font-size:27px;
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: var(--wine);
+  text-align: right;
+  margin-top: 30px;
 }
 
-.letter h3{
-  font-family:'Playfair Display',serif;
-  color:var(--wine);
-  font-size:25px;
-  margin-bottom:25px;
+.photos-section {
+  background: var(--cream);
 }
 
-.letter p{
-  font-size:13px;
-  line-height:2.1;
-  margin-bottom:18px;
+.gallery {
+  max-width: 1000px;
+  margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
 }
 
-.signature{
-  font-family:'Playfair Display',serif;
-  font-style:italic;
-  color:var(--wine);
-  font-size:24px;
-  margin-top:25px;
+.photo-card {
+  background: white;
+  padding: 12px 12px 25px;
+  box-shadow: 0 8px 25px #542b3718;
+  transform: rotate(-1deg);
+  transition: .3s;
 }
 
-.gallery-section{background:#fffaf5}
-
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
+.photo-card:nth-child(even) {
+  transform: rotate(1deg);
 }
 
-.photo{
-  background:white;
-  padding:9px 9px 20px;
-  box-shadow:0 5px 20px #43242b17;
-  transform:rotate(-2deg);
-  border:1px solid #f0e4d9;
+.photo-card:hover {
+  transform: rotate(0) translateY(-5px);
 }
 
-.photo:nth-child(even){transform:rotate(2deg)}
-
-.photo img{
-  width:100%;
-  aspect-ratio:4/5;
-  object-fit:cover;
-  display:block;
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #eadbdd;
 }
 
-.photo p{
-  font-family:'Playfair Display',serif;
-  text-align:center;
-  padding-top:13px;
-  font-size:13px;
-  color:var(--wine);
+.photo-caption {
+  font-family: 'Playfair Display', serif;
+  color: var(--wine);
+  margin-top: 15px;
+  font-size: 17px;
 }
 
-.music-section{
-  background:linear-gradient(145deg,#682d35,#421b25);
-  color:white;
-  text-align:center;
+.music-section {
+  background: #ead7d7;
 }
 
-.music-section:before{
-  content:"✦ ❄ ✧";
-  display:block;
-  color:#e5c79f;
-  letter-spacing:12px;
-  margin-bottom:20px;
+.music-box {
+  max-width: 500px;
+  margin: 30px auto 0;
+  padding: 30px 20px;
+  background: #fffaf5;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px #542b3712;
 }
 
-.music-section .section-title{color:#fff3e9}
-
-.music-disc{
-  width:115px;
-  height:115px;
-  margin:28px auto;
-  border-radius:50%;
-  background:radial-gradient(circle,#e8d2bd 0 8%,#682d35 9% 35%,#c49b78 36% 38%,#71313c 39%);
-  box-shadow:0 0 35px #f3d9bd35;
-  animation:rotate 8s linear infinite;
-  animation-play-state:paused;
+.music-icon {
+  font-size: 38px;
+  margin-bottom: 15px;
 }
 
-.music-disc.playing{animation-play-state:running}
-
-@keyframes rotate{
-  to{transform:rotate(360deg)}
+.music-box p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 20px;
 }
 
-.music-section p{
-  font-size:12px;
-  line-height:2;
-  color:#f3e0d8;
-  margin-bottom:20px;
+.music-button {
+  border: none;
+  border-radius: 30px;
+  background: var(--wine);
+  color: white;
+  padding: 13px 25px;
+  font-weight: 500;
 }
 
-.music-btn{
-  background:#f5e7d7;
-  color:var(--wine);
-  border:0;
-  padding:14px 25px;
-  border-radius:30px;
-  font-weight:600;
+.music-status {
+  display: block;
+  margin-top: 15px;
+  color: #8a5966;
+  font-size: 11px;
 }
 
-.music-note{
-  font-size:10px!important;
-  color:#ead1d0!important;
-  margin-top:17px;
+.tree-section {
+  background: linear-gradient(180deg, #fff8f1, #f1e1df);
 }
 
-/* ARBOLITO DE SANTIAGO Y GERAL */
-
-.tree-section{
-  background:linear-gradient(180deg,#f7eee5,#ead1d0);
-  text-align:center;
+.tree-image {
+  display: block;
+  width: min(90%, 650px);
+  max-height: 650px;
+  object-fit: contain;
+  margin: 30px auto 0;
+  border-radius: 12px;
 }
 
-.tree-scene{
-  max-width:570px;
-  margin:25px auto 0;
-  padding:25px 15px;
-  border-radius:20px;
-  background:linear-gradient(180deg,#fffaf2,#f8e9df);
-  border:1px solid #e8d4c5;
-  box-shadow:0 12px 30px #572b3014;
-  position:relative;
-  overflow:hidden;
+.tree-caption {
+  max-width: 550px;
+  margin: 25px auto 0;
+  line-height: 1.9;
+  font-size: 14px;
 }
 
-.tree-scene:before{
-  content:"✦ · ✧ · ✦ · ✧ · ✦";
-  display:block;
-  color:var(--gold);
-  letter-spacing:9px;
-  margin-bottom:15px;
+footer {
+  padding: 40px 20px;
+  background: var(--wine-dark);
+  color: #f6dfe2;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  line-height: 2;
 }
 
-.tree-art{
-  width:100%;
-  max-width:470px;
-  height:auto;
-  display:block;
-  margin:0 auto;
-  border-radius:12px;
+footer span {
+  color: var(--gold);
 }
 
-.tree-caption{
-  font-family:'Playfair Display',serif;
-  color:var(--wine);
-  font-size:20px;
-  line-height:1.8;
-  margin:20px auto 0;
-  max-width:380px;
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall linear infinite;
+  text-shadow: 0 0 5px #ffffff;
 }
 
-.final-section{
-  background:linear-gradient(145deg,#f8e9df,#ead2cb);
-  text-align:center;
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
 }
 
-.final-card{
-  background:#fffaf4;
-  padding:38px 23px;
-  border-radius:12px;
-  box-shadow:0 12px 35px #572b301a;
-  border:1px solid #ead8c9;
-}
+@media (max-width: 600px) {
+  .gallery {
+    gap: 12px;
+  }
 
-.final-card .heart{
-  font-size:45px;
-  margin-bottom:15px;
-}
+  .photo-card {
+    padding: 8px 8px 17px;
+  }
 
-.final-message{
-  display:none;
-  font-family:'Playfair Display',serif;
-  font-size:20px;
-  line-height:1.9;
-  color:var(--wine);
-  margin-top:27px;
-}
+  .photo-caption {
+    font-size: 14px;
+  }
 
-footer{
-  text-align:center;
-  padding:28px 15px;
-  background:var(--dark);
-  color:#f5e5da;
-  font-size:10px;
-  letter-spacing:2px;
-}
-
-.floating{
-  position:fixed;
-  bottom:20px;
-  right:18px;
-  background:#fffaf2;
-  color:var(--wine);
-  border:1px solid #e8d7c8;
-  border-radius:50%;
-  width:43px;
-  height:43px;
-  z-index:10;
-  box-shadow:0 3px 15px #0002;
-}
-
-.snow{
-  position:fixed;
-  top:-25px;
-  color:#fff8ef;
-  opacity:.8;
-  pointer-events:none;
-  animation:fall linear infinite;
-  text-shadow:0 0 8px #fff;
-  z-index:20;
-}
-
-@keyframes fall{
-  to{transform:translateY(110vh) rotate(360deg)}
-}
-
-@media(max-width:480px){
-  .letter{padding:28px 21px}
-  section{padding:60px 18px}
-  .gallery{gap:13px}
-  .section-title{font-size:31px}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{
-    scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
+  section {
+    padding: 60px 17px;
   }
 }
 </style>
@@ -431,358 +319,242 @@ footer{
 
 <body>
 
-<!-- PORTADA -->
-
-<div class="hero" id="cover">
-  <div class="intro">
-    <div class="eyebrow">✦ UNA NAVIDAD HECHA CON AMOR ✦</div>
-
-    <h1>Para Geral ❤️</h1>
-
+<div class="cover" id="cover">
+  <div class="cover-content">
+    <div class="small-title">UNA NAVIDAD ESPECIAL</div>
+    <h1>Para Geral,<br>con todo mi amor</h1>
     <p>
-      Hay algo que preparé especialmente para ti.<br>
-      Quiero que descubras cuánto significas para mí.
+      Esta Navidad quería regalarte algo diferente.<br>
+      Un pequeño espacio lleno de recuerdos,<br>
+      momentos y todo lo que significas para mí.
     </p>
-
-    <div class="envelope-area">
-      <div class="envelope">
-        <div class="bow">🎀</div>
-      </div>
-    </div>
-
-    <button class="open-btn" onclick="openGift()">
+    <button class="open-button" onclick="openGift()">
       ABRIR MI REGALO ♡
     </button>
-
-    <p style="margin-top:22px;font-size:10px">
-      Con todo mi amor.
-    </p>
+    <div class="decor">✧ 🎄 ✧ ♡ ✧ 🎀 ✧</div>
   </div>
 </div>
 
-<div id="giftContent">
+<main id="content">
 
-<!-- CARTA -->
+  <section>
+    <div class="section-label">PARA TI, MI AMOR</div>
+    <h2>Una Navidad contigo</h2>
+    <p class="intro">
+      No necesito que esta Navidad sea perfecta.
+      Me basta con tener recuerdos contigo, seguir conociéndote
+      y encontrar nuevas razones para sonreír a tu lado.
+      Este pequeño regalo es una forma de recordarte cuánto te quiero.
+    </p>
+  </section>
 
-<section class="letter-section">
-  <div class="inner">
-    <div class="decor-line">❄ ✦ 🌿 ✦ ❄</div>
-
-    <h2 class="section-title">Una carta para ti</h2>
-
-    <p class="subtitle">Palabras que nacen de mi corazón.</p>
+  <section class="letter-section">
+    <div class="section-label">UNAS PALABRAS PARA TI</div>
+    <h2>Mi carta para ti</h2>
 
     <div class="letter">
-      <h3>Mi querida Geral,</h3>
+      <p>Mi Geral:</p>
 
       <p>
-        No sé si alguna vez he conseguido explicarte lo especial que eres para mí.
-        Llegaste a mi vida de una manera que nunca imaginé y terminaste
-        convirtiéndote en alguien con quien quiero compartir muchísimas cosas.
+        Feliz Navidad, mi amor. ❤️
+        Quería hacer algo especial para ti, algo que pudieras
+        guardar y volver a mirar cuando quisieras recordar
+        cuánto te quiero.
       </p>
 
       <p>
-        A veces recuerdo nuestra primera salida, cuando nuestros planes cambiaron
-        y terminamos en el Parque de la Exposición. Recuerdo nuestras conversaciones,
-        el atardecer y aquel primer beso. Quizás para otras personas fue un momento
-        sencillo, pero para mí se convirtió en uno de esos recuerdos que quisiera
-        guardar para siempre.
+        A veces pienso en cómo comenzó todo y me sorprende
+        lo bonito que ha sido encontrarte. Nunca imaginé
+        sentir algo así ni que una persona pudiera devolverme
+        tantas ganas de enamorarme.
       </p>
 
       <p>
-        También recuerdo Usapampa, especialmente aquel momento en el que pude
-        cuidarte cuando te sentiste mal. Fue una experiencia que me hizo sentir
-        lo bonito que es estar para ti, acompañarte y saber que podemos contar
-        el uno con el otro.
+        Recuerdo nuestra primera salida, cuando terminamos
+        caminando por el Parque de la Exposición en lugar
+        de entrar al cine. Recuerdo aquella conversación,
+        el atardecer y nuestro primer beso. Es uno de esos
+        momentos que quisiera poder volver a vivir.
       </p>
 
       <p>
-        Me encantan tus ojos, tu sonrisa y tu personalidad. Me encanta esa manera
-        tan tuya de hacerme sentir como un niño pequeño que vuelve a emocionarse
-        por estar enamorado.
+        También recuerdo nuestro viaje a Usapampa, cuando
+        me tocó cuidarte porque te sentías mal. Puede parecer
+        un detalle pequeño, pero para mí fue un momento muy
+        especial. Me hizo sentir lo bonito que es poder estar
+        contigo y acompañarte.
       </p>
 
       <p>
-        Quiero seguir conociendo lugares contigo, visitar pueblitos, conocer
-        Tumbes de tu mano, viajar, construir recuerdos y algún día tener ese
-        pequeño hogar que tantas veces hemos imaginado.
+        Me encantan tus ojos, tu sonrisa, tu personalidad
+        y esa manera tan tuya de hacerme sentir feliz.
+        Admiro mucho la persona que eres, todo lo que has
+        superado y las ganas que tienes de seguir creciendo.
       </p>
 
       <p>
-        No sé qué nos espera en cada capítulo de la vida, pero sí sé que hoy
-        te elijo y que quiero seguir construyendo cosas bonitas a tu lado.
-        Gracias por existir y por hacerme tan feliz.
+        Quiero que sigamos compartiendo momentos, visitando
+        pueblitos, que algún día me enseñes Tumbes, viajando
+        juntos y construyendo poco a poco ese futuro que
+        tantas veces imaginamos.
       </p>
 
-      <p>Te quiero muchísimo, mi amor. Ahora y siempre.</p>
+      <p>
+        No sé qué nos espera en cada Navidad que venga,
+        pero sí sé que deseo seguir creando recuerdos contigo.
+        Gracias por llegar a mi vida y hacer que tantas cosas
+        tengan un significado diferente.
+      </p>
 
-      <div class="signature">Con todo mi amor, ❤️</div>
+      <p>
+        Te quiero muchísimo, Geral. Ojalá esta Navidad
+        te recuerde lo especial que eres para mí.
+      </p>
+
+      <div class="signature">
+        Con todo mi amor ♡
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOTOGRAFÍAS -->
-
-<section class="gallery-section">
-  <div class="inner">
-    <div class="decor-line">✧ 🎀 ✧</div>
-
-    <h2 class="section-title">Nuestros recuerdos</h2>
-
-    <p class="subtitle">Cuatro fotografías, infinitos sentimientos.</p>
+  <section class="photos-section">
+    <div class="section-label">NUESTROS RECUERDOS</div>
+    <h2>Pequeños momentos, grandes recuerdos</h2>
+    <p class="intro">
+      Algunas fotografías que guardan pedacitos de nuestra historia.
+      Porque cada momento contigo merece ser recordado.
+    </p>
 
     <div class="gallery">
-
-      <div class="photo">
-        <img src="assets/foto1jpg.jpeg" alt="Nuestro recuerdo 1">
-        <p>Mi lugar favorito es donde estás tú.</p>
+      <div class="photo-card">
+        <img src="assets/foto1.jpg.jpeg" alt="Nuestro recuerdo 1">
+        <div class="photo-caption">Un recuerdo contigo ♡</div>
       </div>
 
-      <div class="photo">
-        <img src="assets/foto2jpg.jpeg" alt="Nuestro recuerdo 2">
-        <p>No necesito que todo sea perfecto.</p>
+      <div class="photo-card">
+        <img src="assets/foto2.jpg.jpeg" alt="Nuestro recuerdo 2">
+        <div class="photo-caption">De esos momentos bonitos</div>
       </div>
 
-      <div class="photo">
-        <img src="assets/foto3jpg.jpeg" alt="Nuestro recuerdo 3">
-        <p>Hasta lo más sencillo es especial contigo.</p>
+      <div class="photo-card">
+        <img src="assets/foto3.jpg.jpeg" alt="Nuestro recuerdo 3">
+        <div class="photo-caption">Tú y yo</div>
       </div>
 
-      <div class="photo">
-        <img src="assets/foto4jpg.jpeg" alt="Nuestro recuerdo 4">
-        <p>Y todavía nos quedan tantos lugares.</p>
+      <div class="photo-card">
+        <img src="assets/foto4.jpg.jpeg" alt="Nuestro recuerdo 4">
+        <div class="photo-caption">Y muchos más por vivir ♡</div>
       </div>
-
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- MÚSICA -->
+  <section class="music-section">
+    <div class="section-label">UNA CANCIÓN PARA NOSOTROS</div>
+    <h2>Que suene nuestra música</h2>
 
-<section class="music-section">
-  <div class="inner">
-
-    <h2 class="section-title">Una canción para nosotros</h2>
-
-    <div class="music-disc" id="disc"></div>
-
-    <p>
-      Porque hay canciones que siempre<br>
-      nos recuerdan a alguien especial.
-    </p>
-
-    <audio id="song" src="assets/cancion.mp3" loop preload="auto"></audio>
-
-    <button class="music-btn" id="musicButton" onclick="toggleMusic()">
-      ▶ REPRODUCIR CANCIÓN
-    </button>
-
-    <p class="music-note" id="musicNote">
-      Nuestra pequeña banda sonora. ♡
-    </p>
-
-  </div>
-</section>
-
-<!-- ARBOLITO DE LA PAREJA -->
-
-<section class="tree-section">
-  <div class="inner">
-
-    <div class="decor-line">✦ ❄ 🎀 ❄ ✦</div>
-
-    <h2 class="section-title">Nuestro pequeño árbol</h2>
-
-    <p class="subtitle">
-      Esta Navidad, mi lugar favorito es a tu lado.
-    </p>
-
-    <div class="tree-scene">
-
-      <img
-        class="tree-art"
-        src="assets/arbol-santiago-geral.png"
-        alt="Ilustración navideña de Santiago y Geral juntos bajo el árbol de Navidad"
-      >
-
-      <p class="tree-caption">
-        Dos personitas, una misma ilusión y muchos recuerdos por crear. ❤️
+    <div class="music-box">
+      <div class="music-icon">🎵</div>
+      <p>
+        Hay canciones que, sin importar dónde estemos,
+        siempre nos hacen pensar en alguien especial.
+        Esta es para ti.
       </p>
 
-    </div>
-  </div>
-</section>
-
-<!-- SORPRESA FINAL -->
-
-<section class="final-section">
-  <div class="inner">
-
-    <div class="final-card">
-
-      <div class="heart">🎁</div>
-
-      <h2 class="section-title">Una última sorpresa...</h2>
-
-      <p class="subtitle">
-        Antes de irte, quiero que abras algo más.
-      </p>
-
-      <button class="main-btn" onclick="revealSurprise()">
-        DESCUBRIR MI SORPRESA ♡
+      <button class="music-button" id="musicButton" onclick="toggleMusic()">
+        ▶ Reproducir música
       </button>
 
-      <div class="final-message" id="surprise">
-
-        Si pudiera volver a vivir todos nuestros momentos,
-        volvería a elegir cada uno de ellos, porque todos me llevaron a ti.
-
-        <br><br>
-
-        Y si todavía nos quedan tantos lugares por conocer,
-        tantas risas por compartir y tantos abrazos por darnos,
-        quiero que sepas algo:
-
-        <br><br>
-
-        <strong>
-          Mi historia favorita sigue siendo la que estoy escribiendo contigo. ❤️
-        </strong>
-
-        <br><br>
-
-        Te amo, Geral.
-
-      </div>
+      <span class="music-status" id="musicStatus">
+        Nuestra canción ♡
+      </span>
     </div>
-  </div>
-</section>
 
-<footer>
-  HECHO CON AMOR, PARA GERAL ❤️
-</footer>
+    <audio id="song" src="assets/cancion.mp3" preload="auto" loop></audio>
+  </section>
 
-</div>
+  <section class="tree-section">
+    <div class="section-label">NUESTRA PEQUEÑA NAVIDAD</div>
+    <h2>Un arbolito para los dos</h2>
 
-<button
-  class="floating"
-  id="topButton"
-  onclick="window.scrollTo({top:0,behavior:'smooth'})"
-  style="display:none"
-  aria-label="Volver arriba"
->
-  ↑
-</button>
+    <p class="intro">
+      Porque hasta en los pequeños detalles quiero que
+      estemos juntos. Tú y yo, formando parte de esta
+      Navidad tan especial.
+    </p>
+
+    <img
+      class="tree-image"
+      src="assets/arbol-santiago-geral.png"
+      alt="Árbol navideño de Santiago y Geral"
+    >
+
+    <p class="tree-caption">
+      Que nunca nos falten motivos para sonreír,
+      abrazarnos y seguir construyendo recuerdos juntos. ❤️
+    </p>
+  </section>
+
+  <footer>
+    <p>Feliz Navidad, mi amor <span>♡</span></p>
+    <p>Con cariño, para ti.</p>
+    <p>🎄 ✧ 2026 ✧ 🎄</p>
+  </footer>
+
+</main>
 
 <script>
+const song = document.getElementById("song");
+const musicButton = document.getElementById("musicButton");
+const musicStatus = document.getElementById("musicStatus");
 
-function openGift(){
+function openGift() {
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("content").style.display = "block";
 
-  document.getElementById("cover").style.display="none";
-
-  document.getElementById("giftContent").style.display="block";
-
-  window.scrollTo(0,0);
-
-  const song=document.getElementById("song");
-
-  song.play().then(()=>{
-    updateMusicUI(true);
-  }).catch(()=>{
-    document.getElementById("musicNote").textContent=
-      "Toca reproducir para escuchar nuestra canción. ♡";
+  song.play().then(() => {
+    musicButton.textContent = "Ⅱ Pausar música";
+    musicStatus.textContent = "Reproduciendo nuestra canción ♡";
+  }).catch(() => {
+    musicStatus.textContent = "Pulsa reproducir para escuchar nuestra canción ♡";
   });
 
-  createSnow();
+  window.scrollTo(0, 0);
 }
 
-function updateMusicUI(isPlaying){
-
-  const button=document.getElementById("musicButton");
-
-  const disc=document.getElementById("disc");
-
-  button.textContent=isPlaying
-    ? "Ⅱ PAUSAR CANCIÓN"
-    : "▶ REPRODUCIR CANCIÓN";
-
-  disc.classList.toggle("playing",isPlaying);
-}
-
-function toggleMusic(){
-
-  const song=document.getElementById("song");
-
-  if(song.paused){
-
-    song.play().then(()=>{
-      updateMusicUI(true);
-    }).catch(()=>{
-      document.getElementById("musicNote").textContent=
-        "Comprueba que el archivo assets/cancion.mp3 esté subido correctamente.";
+function toggleMusic() {
+  if (song.paused) {
+    song.play().then(() => {
+      musicButton.textContent = "Ⅱ Pausar música";
+      musicStatus.textContent = "Reproduciendo nuestra canción ♡";
+    }).catch(() => {
+      musicStatus.textContent = "No se pudo reproducir. Revisa el archivo de música.";
     });
-
-  }else{
-
+  } else {
     song.pause();
-
-    updateMusicUI(false);
+    musicButton.textContent = "▶ Reproducir música";
+    musicStatus.textContent = "Música pausada ♡";
   }
 }
 
-function revealSurprise(){
+song.addEventListener("ended", () => {
+  musicButton.textContent = "▶ Reproducir música";
+});
 
-  const surprise=document.getElementById("surprise");
+function createSnow() {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (Math.random() * 10 + 10) + "px";
+  snow.style.opacity = Math.random() * 0.7 + 0.3;
+  snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
 
-  surprise.style.display="block";
+  document.body.appendChild(snow);
 
-  surprise.scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
+  setTimeout(() => snow.remove(), 11000);
 }
 
-function createSnow(){
-
-  if(document.querySelector(".snow")) return;
-
-  const symbols=["❄","✧","·"];
-
-  for(let i=0;i<18;i++){
-
-    const flake=document.createElement("span");
-
-    flake.className="snow";
-
-    flake.textContent=symbols[i%symbols.length];
-
-    flake.style.left=(Math.random()*100)+"vw";
-
-    flake.style.animationDuration=(9+Math.random()*10)+"s";
-
-    flake.style.animationDelay=(Math.random()*-15)+"s";
-
-    flake.style.fontSize=(10+Math.random()*12)+"px";
-
-    document.body.appendChild(flake);
-  }
-}
-
-window.addEventListener("scroll",()=>{
-
-  document.getElementById("topButton").style.display=
-    window.scrollY>300?"block":"none";
-
-});
-
-document.getElementById("song").addEventListener("pause",()=>{
-  updateMusicUI(false);
-});
-
-document.getElementById("song").addEventListener("play",()=>{
-  updateMusicUI(true);
-});
-
+setInterval(createSnow, 450);
 </script>
 
 </body>
