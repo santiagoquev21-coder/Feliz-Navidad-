@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -16,8 +15,8 @@
   --pink:#ead1d0;
   --gold:#c6a477;
   --text:#63494a;
+  --pine:#526653;
 }
-
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -27,16 +26,31 @@ body{
   overflow-x:hidden;
 }
 button{font-family:inherit;cursor:pointer}
-
 .hero{
   min-height:100svh;
+  position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:25px;
-  background:linear-gradient(145deg,#f8e8dc,#ead1d0,#f9eee3);
+  padding:35px 22px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 15%,#fff9ef 0 2px,transparent 3px),
+    radial-gradient(circle at 88% 22%,#fff9ef 0 2px,transparent 3px),
+    linear-gradient(145deg,#f8e8dc,#ead1d0,#f9eee3);
 }
-.intro{text-align:center;width:100%;max-width:430px}
+.hero:before,.hero:after{
+  content:"✦  ❄  ✧  ❄  ✦";
+  position:absolute;
+  color:#b18a65;
+  opacity:.55;
+  letter-spacing:13px;
+  font-size:18px;
+  pointer-events:none;
+}
+.hero:before{top:35px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.hero:after{bottom:30px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.intro{text-align:center;width:100%;max-width:450px;position:relative;z-index:1}
 .eyebrow{
   color:var(--wine-light);
   letter-spacing:4px;
@@ -51,10 +65,10 @@ button{font-family:inherit;cursor:pointer}
   margin-bottom:15px;
 }
 .intro p{font-size:12px;line-height:2}
-.envelope-area{margin:45px auto 30px;width:min(100%,350px)}
+.envelope-area{margin:38px auto 28px;width:min(100%,350px)}
 .envelope{
   position:relative;
-  height:210px;
+  height:190px;
   background:#722f38;
   border-radius:13px;
   box-shadow:0 20px 40px #592c303b;
@@ -70,10 +84,10 @@ button{font-family:inherit;cursor:pointer}
   width:0;height:0;
   border-left:175px solid transparent;
   border-right:175px solid transparent;
-  border-top:125px solid #91434d;
+  border-top:115px solid #91434d;
   z-index:2;
 }
-.bow{z-index:3;font-size:75px}
+.bow{z-index:3;font-size:70px;filter:drop-shadow(0 4px 5px #421b2555)}
 .open-btn,.main-btn{
   border:0;
   border-radius:30px;
@@ -85,13 +99,10 @@ button{font-family:inherit;cursor:pointer}
   letter-spacing:1px;
   transition:.3s;
 }
-.open-btn:hover,.main-btn:hover{
-  background:var(--wine-dark);
-  transform:translateY(-2px);
-}
+.open-btn:hover,.main-btn:hover{background:var(--wine-dark);transform:translateY(-2px)}
 #giftContent{display:none}
-section{padding:75px 22px}
-.inner{max-width:760px;margin:auto}
+section{padding:75px 22px;position:relative;overflow:hidden}
+.inner{max-width:760px;margin:auto;position:relative;z-index:1}
 .section-title{
   font-family:'Playfair Display',serif;
   text-align:center;
@@ -100,18 +111,27 @@ section{padding:75px 22px}
   font-weight:500;
   margin-bottom:12px;
 }
-.subtitle{
+.subtitle{text-align:center;font-size:12px;line-height:1.9;margin-bottom:35px}
+.decor-line{
   text-align:center;
-  font-size:12px;
-  line-height:1.9;
-  margin-bottom:35px;
+  color:var(--gold);
+  letter-spacing:9px;
+  font-size:16px;
+  margin:0 auto 25px;
 }
-.letter-section{background:#f2e2d9}
+.letter-section{background:linear-gradient(145deg,#f2e2d9,#f8eee5)}
 .letter{
   background:#fffaf2;
   padding:35px 27px;
   border:1px solid #e9d8c7;
   box-shadow:0 10px 30px #70413b16;
+  position:relative;
+}
+.letter:before{
+  content:"❧";
+  position:absolute;
+  right:15px;top:8px;
+  color:#c6a477;font-size:27px;opacity:.7;
 }
 .letter h3{
   font-family:'Playfair Display',serif;
@@ -119,11 +139,7 @@ section{padding:75px 22px}
   font-size:25px;
   margin-bottom:25px;
 }
-.letter p{
-  font-size:13px;
-  line-height:2.1;
-  margin-bottom:18px;
-}
+.letter p{font-size:13px;line-height:2.1;margin-bottom:18px}
 .signature{
   font-family:'Playfair Display',serif;
   font-style:italic;
@@ -142,14 +158,10 @@ section{padding:75px 22px}
   padding:9px 9px 20px;
   box-shadow:0 5px 20px #43242b17;
   transform:rotate(-2deg);
+  border:1px solid #f0e4d9;
 }
 .photo:nth-child(even){transform:rotate(2deg)}
-.photo img{
-  width:100%;
-  aspect-ratio:4/5;
-  object-fit:cover;
-  display:block;
-}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
 .photo p{
   font-family:'Playfair Display',serif;
   text-align:center;
@@ -158,10 +170,20 @@ section{padding:75px 22px}
   color:var(--wine);
 }
 .music-section{
-  background:var(--wine);
+  background:linear-gradient(145deg,#682d35,#421b25);
   color:white;
   text-align:center;
 }
+.music-section:before,.music-section:after{
+  content:"✦  ❄  ✧";
+  position:absolute;
+  color:#e5c79f;
+  opacity:.35;
+  letter-spacing:12px;
+  font-size:20px;
+}
+.music-section:before{top:22px;left:20px}
+.music-section:after{bottom:22px;right:20px}
 .music-section .section-title{color:#fff3e9}
 .music-disc{
   width:115px;height:115px;
@@ -180,15 +202,14 @@ section{padding:75px 22px}
   border:0;padding:14px 25px;border-radius:30px;
   font-weight:600;
 }
-.final-section{
-  background:linear-gradient(145deg,#f8e9df,#ead2cb);
-  text-align:center;
-}
+.music-note{font-size:10px!important;color:#ead1d0!important;margin-top:17px}
+.final-section{background:linear-gradient(145deg,#f8e9df,#ead2cb);text-align:center}
 .final-card{
   background:#fffaf4;
   padding:38px 23px;
   border-radius:12px;
   box-shadow:0 12px 35px #572b301a;
+  border:1px solid #ead8c9;
 }
 .final-card .heart{font-size:45px;margin-bottom:15px}
 .final-message{
@@ -198,6 +219,58 @@ section{padding:75px 22px}
   line-height:1.9;
   color:var(--wine);
   margin-top:27px;
+}
+.tree-section{
+  background:linear-gradient(180deg,#f7eee5,#ead1d0);
+  text-align:center;
+}
+.tree-scene{
+  max-width:520px;
+  margin:25px auto 0;
+  padding:28px 15px 25px;
+  border-radius:18px;
+  background:linear-gradient(180deg,#fffaf2,#f8e9df);
+  border:1px solid #e8d4c5;
+  box-shadow:0 12px 30px #572b3014;
+  position:relative;
+  overflow:hidden;
+}
+.tree-scene:before{
+  content:"✦     ·     ✧       ·      ✦";
+  display:block;
+  color:#c6a477;
+  letter-spacing:10px;
+  font-size:15px;
+  margin-bottom:12px;
+}
+.tree-emoji{
+  font-size:clamp(110px,28vw,155px);
+  line-height:1.1;
+  filter:drop-shadow(0 8px 5px #421b2518);
+}
+.tree-star{font-size:25px;color:#c6a477;margin-bottom:-3px}
+.couple{
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:16px;
+  margin-top:-4px;
+  font-size:43px;
+}
+.couple-person{display:flex;flex-direction:column;align-items:center;gap:4px}
+.couple-person span:last-child{
+  font-family:'Playfair Display',serif;
+  font-size:14px;
+  color:var(--wine);
+}
+.couple-heart{font-size:19px;color:#a94d5a;align-self:center;margin-top:-15px}
+.tree-caption{
+  font-family:'Playfair Display',serif;
+  color:var(--wine);
+  font-size:19px;
+  line-height:1.7;
+  margin:20px auto 0;
+  max-width:350px;
 }
 footer{
   text-align:center;
@@ -214,10 +287,22 @@ footer{
   width:43px;height:43px;z-index:10;
   box-shadow:0 3px 15px #0002;
 }
+.snow{
+  position:fixed;top:-25px;color:#fff8ef;
+  opacity:.7;pointer-events:none;
+  animation:fall linear infinite;
+  text-shadow:0 0 8px #fff;
+  z-index:20;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 @media(max-width:480px){
   .letter{padding:28px 21px}
   section{padding:60px 18px}
   .gallery{gap:13px}
+  .section-title{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 </style>
 </head>
@@ -226,16 +311,12 @@ footer{
 
 <div class="hero" id="cover">
   <div class="intro">
-    <div class="eyebrow">UN REGALO HECHO CON AMOR</div>
+    <div class="eyebrow">✦ UNA NAVIDAD HECHA CON AMOR ✦</div>
     <h1>Para Geral ❤️</h1>
     <p>Hay algo que preparé especialmente para ti.<br>Quiero que descubras cuánto significas para mí.</p>
-
     <div class="envelope-area">
-      <div class="envelope">
-        <div class="bow">🎀</div>
-      </div>
+      <div class="envelope"><div class="bow">🎀</div></div>
     </div>
-
     <button class="open-btn" onclick="openGift()">ABRIR MI REGALO ♡</button>
     <p style="margin-top:22px;font-size:10px">Con todo mi amor.</p>
   </div>
@@ -245,53 +326,18 @@ footer{
 
 <section class="letter-section">
   <div class="inner">
+    <div class="decor-line">❄ ✦ 🌿 ✦ ❄</div>
     <h2 class="section-title">Una carta para ti</h2>
     <p class="subtitle">Palabras que nacen de mi corazón.</p>
-
     <div class="letter">
       <h3>Mi querida Geral,</h3>
-
-      <p>
-      No sé si alguna vez he conseguido explicarte lo especial que eres para mí.
-      Llegaste a mi vida de una manera que nunca imaginé y terminaste
-      convirtiéndote en alguien con quien quiero compartir muchísimas cosas.
-      </p>
-
-      <p>
-      A veces recuerdo nuestra primera salida, cuando nuestros planes
-      cambiaron y terminamos en el Parque de la Exposición.
-      Recuerdo nuestras conversaciones, el atardecer y aquel primer beso.
-      Quizás para otras personas fue un momento sencillo, pero para mí
-      se convirtió en uno de esos recuerdos que quisiera guardar para siempre.
-      </p>
-
-      <p>
-      También recuerdo Usapampa, especialmente aquel momento en el que
-      pude cuidarte cuando te sentiste mal. Fue una experiencia que me
-      hizo sentir lo bonito que es estar para ti, acompañarte y saber
-      que podemos contar el uno con el otro.
-      </p>
-
-      <p>
-      Me encantan tus ojos, tu sonrisa y tu personalidad.
-      Me encanta esa manera tan tuya de hacerme sentir como un niño pequeño
-      que vuelve a emocionarse por estar enamorado.
-      </p>
-
-      <p>
-      Quiero seguir conociendo lugares contigo, visitar pueblitos,
-      conocer Tumbes de tu mano, viajar, construir recuerdos y algún día
-      tener ese pequeño hogar que tantas veces hemos imaginado.
-      </p>
-
-      <p>
-      No sé qué nos espera en cada capítulo de la vida, pero sí sé
-      que hoy te elijo y que quiero seguir construyendo cosas bonitas
-      a tu lado. Gracias por existir y por hacerme tan feliz.
-      </p>
-
+      <p>No sé si alguna vez he conseguido explicarte lo especial que eres para mí. Llegaste a mi vida de una manera que nunca imaginé y terminaste convirtiéndote en alguien con quien quiero compartir muchísimas cosas.</p>
+      <p>A veces recuerdo nuestra primera salida, cuando nuestros planes cambiaron y terminamos en el Parque de la Exposición. Recuerdo nuestras conversaciones, el atardecer y aquel primer beso. Quizás para otras personas fue un momento sencillo, pero para mí se convirtió en uno de esos recuerdos que quisiera guardar para siempre.</p>
+      <p>También recuerdo Usapampa, especialmente aquel momento en el que pude cuidarte cuando te sentiste mal. Fue una experiencia que me hizo sentir lo bonito que es estar para ti, acompañarte y saber que podemos contar el uno con el otro.</p>
+      <p>Me encantan tus ojos, tu sonrisa y tu personalidad. Me encanta esa manera tan tuya de hacerme sentir como un niño pequeño que vuelve a emocionarse por estar enamorado.</p>
+      <p>Quiero seguir conociendo lugares contigo, visitar pueblitos, conocer Tumbes de tu mano, viajar, construir recuerdos y algún día tener ese pequeño hogar que tantas veces hemos imaginado.</p>
+      <p>No sé qué nos espera en cada capítulo de la vida, pero sí sé que hoy te elijo y que quiero seguir construyendo cosas bonitas a tu lado. Gracias por existir y por hacerme tan feliz.</p>
       <p>Te quiero muchísimo, mi amor. Ahora y siempre.</p>
-
       <div class="signature">Con todo mi amor, ❤️</div>
     </div>
   </div>
@@ -299,27 +345,24 @@ footer{
 
 <section class="gallery-section">
   <div class="inner">
+    <div class="decor-line">✧ 🎀 ✧</div>
     <h2 class="section-title">Nuestros recuerdos</h2>
     <p class="subtitle">Cuatro fotografías, infinitos sentimientos.</p>
-
     <div class="gallery">
       <div class="photo">
-        <img src="assets/foto1jpg.jpeg" alt="Nuestro recuerdo 1">
+        <img src="assets/foto1.jpg.jpeg" alt="Nuestro recuerdo 1">
         <p>Mi lugar favorito es donde estás tú.</p>
       </div>
-
       <div class="photo">
-        <img src="assets/foto2jpg.jpeg" alt="Nuestro recuerdo 2">
+        <img src="assets/foto2.jpg.jpeg" alt="Nuestro recuerdo 2">
         <p>No necesito que todo sea perfecto.</p>
       </div>
-
       <div class="photo">
-        <img src="assets/foto3jpg.jpeg" alt="Nuestro recuerdo 3">
+        <img src="assets/foto3.jpg.jpeg" alt="Nuestro recuerdo 3">
         <p>Hasta lo más sencillo es especial contigo.</p>
       </div>
-
       <div class="photo">
-        <img src="assets/foto4jpg.jpeg" alt="Nuestro recuerdo 4">
+        <img src="assets/foto4.jpg.jpeg" alt="Nuestro recuerdo 4">
         <p>Y todavía nos quedan tantos lugares.</p>
       </div>
     </div>
@@ -332,15 +375,46 @@ footer{
     <div class="music-disc" id="disc"></div>
     <p>Porque hay canciones que siempre<br>nos recuerdan a alguien especial.</p>
 
-    <audio id="song" src="assets/cancion.mp3" loop></audio>
+    <audio id="song" src="assets/cancion.mp3" loop preload="auto"></audio>
 
     <button class="music-btn" id="musicButton" onclick="toggleMusic()">
       ▶ REPRODUCIR CANCIÓN
     </button>
 
-    <p style="margin-top:20px;font-size:10px">
-      Nuestra pequeña banda sonora. ♡
+    <p class="music-note" id="musicNote">
+      La música comienza cuando abres tu regalo. ♡
     </p>
+  </div>
+</section>
+
+<section class="tree-section">
+  <div class="inner">
+    <div class="decor-line">✦ ❄ ✦</div>
+    <h2 class="section-title">Nuestro pequeño árbol</h2>
+    <p class="subtitle">Esta Navidad, mi lugar favorito es a tu lado.</p>
+
+    <div class="tree-scene">
+      <div class="tree-star">★</div>
+      <div class="tree-emoji" aria-label="Árbol de Navidad">🎄</div>
+
+      <div class="couple">
+        <div class="couple-person">
+          <span>🧍🏻‍♂️</span>
+          <span>Santiago</span>
+        </div>
+
+        <div class="couple-heart">♥</div>
+
+        <div class="couple-person">
+          <span>🧍🏻‍♀️</span>
+          <span>Geral</span>
+        </div>
+      </div>
+
+      <p class="tree-caption">
+        Dos personitas, una misma ilusión y muchos recuerdos por crear. ❤️
+      </p>
+    </div>
   </div>
 </section>
 
@@ -356,20 +430,11 @@ footer{
       </button>
 
       <div class="final-message" id="surprise">
-        Si pudiera volver a vivir todos nuestros momentos,
-        volvería a elegir cada uno de ellos, porque todos
-        me llevaron a ti.
-
+        Si pudiera volver a vivir todos nuestros momentos, volvería a elegir cada uno de ellos, porque todos me llevaron a ti.
         <br><br>
-
-        Y si todavía nos quedan tantos lugares por conocer,
-        tantas risas por compartir y tantos abrazos por darnos,
-        quiero que sepas algo:
-
+        Y si todavía nos quedan tantos lugares por conocer, tantas risas por compartir y tantos abrazos por darnos, quiero que sepas algo:
         <br><br>
-
         <strong>Mi historia favorita sigue siendo la que estoy escribiendo contigo. ❤️</strong>
-
         <br><br>
         Te amo, Geral.
       </div>
@@ -382,43 +447,92 @@ footer{
 
 <button class="floating" id="topButton"
 onclick="window.scrollTo({top:0,behavior:'smooth'})"
-style="display:none">↑</button>
+style="display:none" aria-label="Volver arriba">↑</button>
 
 <script>
 function openGift(){
   document.getElementById("cover").style.display="none";
   document.getElementById("giftContent").style.display="block";
   window.scrollTo(0,0);
+
+  const song=document.getElementById("song");
+
+  song.play().then(()=>{
+    updateMusicUI(true);
+  }).catch(()=>{
+    document.getElementById("musicNote").textContent=
+      "Toca reproducir para escuchar nuestra canción. ♡";
+  });
+
+  createSnow();
+}
+
+function updateMusicUI(isPlaying){
+  const button=document.getElementById("musicButton");
+  const disc=document.getElementById("disc");
+
+  button.textContent=isPlaying
+    ?"Ⅱ PAUSAR CANCIÓN"
+    :"▶ REPRODUCIR CANCIÓN";
+
+  disc.classList.toggle("playing",isPlaying);
 }
 
 function toggleMusic(){
   const song=document.getElementById("song");
-  const button=document.getElementById("musicButton");
-  const disc=document.getElementById("disc");
 
   if(song.paused){
     song.play().then(()=>{
-      button.textContent="Ⅱ PAUSAR CANCIÓN";
-      disc.classList.add("playing");
+      updateMusicUI(true);
     }).catch(()=>{
-      button.textContent="NO SE PUDO REPRODUCIR";
+      document.getElementById("musicNote").textContent=
+        "No se pudo reproducir. Comprueba que subiste assets/cancion.mp3.";
     });
   }else{
     song.pause();
-    button.textContent="▶ REPRODUCIR CANCIÓN";
-    disc.classList.remove("playing");
+    updateMusicUI(false);
   }
 }
 
 function revealSurprise(){
   const surprise=document.getElementById("surprise");
   surprise.style.display="block";
-  surprise.scrollIntoView({behavior:"smooth",block:"center"});
+  surprise.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+function createSnow(){
+  if(document.querySelector(".snow")) return;
+
+  const symbols=["❄","✧","·"];
+
+  for(let i=0;i<18;i++){
+    const flake=document.createElement("span");
+
+    flake.className="snow";
+    flake.textContent=symbols[i%symbols.length];
+    flake.style.left=(Math.random()*100)+"vw";
+    flake.style.animationDuration=(9+Math.random()*10)+"s";
+    flake.style.animationDelay=(Math.random()*-15)+"s";
+    flake.style.fontSize=(10+Math.random()*12)+"px";
+
+    document.body.appendChild(flake);
+  }
 }
 
 window.addEventListener("scroll",()=>{
   document.getElementById("topButton").style.display=
-  window.scrollY>300?"block":"none";
+    window.scrollY>300?"block":"none";
+});
+
+document.getElementById("song").addEventListener("pause",()=>{
+  updateMusicUI(false);
+});
+
+document.getElementById("song").addEventListener("play",()=>{
+  updateMusicUI(true);
 });
 </script>
 
